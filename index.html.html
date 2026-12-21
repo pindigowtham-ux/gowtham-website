@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gowtham's personal portfolio — B.Tech student, technology enthusiast, and aspiring software professional.">
+  <title>Gowtham | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #101a2b;
+      --panel2: #132137;
+      --text: #edf3ff;
+      --muted: #a8b6cc;
+      --accent: #65b7ff;
+      --accent2: #8a82ff;
+      --line: rgba(185, 207, 239, .14);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 85% 8%, rgba(101,183,255,.14), transparent 28rem),
+        radial-gradient(circle at 8% 35%, rgba(138,130,255,.10), transparent 24rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(8,13,24,.78); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display:flex; gap:22px; flex-wrap:wrap; color:var(--muted); font-size:.9rem; }
+    .navlinks a:hover { color:var(--text); }
+    .hero { padding: 104px 0 86px; display:grid; grid-template-columns: 1.35fr .65fr; gap:52px; align-items:center; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:.76rem; }
+    h1 { font-size:clamp(3rem, 8vw, 5.7rem); line-height:1.02; letter-spacing:-.055em; margin:16px 0 20px; }
+    h1 span { background:linear-gradient(100deg,var(--accent),#b6a6ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { color:var(--muted); font-size:1.12rem; max-width:660px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .btn { display:inline-flex; padding:11px 18px; border-radius:12px; border:1px solid var(--line); font-weight:700; font-size:.92rem; }
+    .btn.primary { background:linear-gradient(110deg,#278bd7,#7770e8); border:0; color:white; }
+    .profile-card {
+      border:1px solid var(--line); background:linear-gradient(145deg,rgba(19,33,55,.95),rgba(12,20,34,.88));
+      border-radius:24px; padding:28px; box-shadow:0 24px 80px rgba(0,0,0,.24);
+    }
+    .avatar { width:74px; height:74px; border-radius:22px; display:grid; place-items:center; font-size:1.8rem; font-weight:800; color:#081321; background:linear-gradient(135deg,var(--accent),#b6a6ff); margin-bottom:22px; }
+    .profile-card h2 { margin:0 0 4px; font-size:1.35rem; }
+    .profile-card p { margin:0; color:var(--muted); }
+    .quickfacts { display:grid; gap:13px; margin-top:22px; }
+    .fact { display:flex; justify-content:space-between; gap:15px; border-top:1px solid var(--line); padding-top:12px; font-size:.9rem; }
+    .fact span:first-child { color:var(--muted); }
+    section { padding:70px 0; border-top:1px solid var(--line); }
+    .section-kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.15em; font-size:.73rem; font-weight:800; }
+    h2.section-title { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.04em; line-height:1.12; margin:9px 0 28px; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:28px; }
+    .card { background:rgba(16,26,43,.82); border:1px solid var(--line); border-radius:18px; padding:25px; }
+    .card p { color:var(--muted); margin:0; }
+    .strengths { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pill { padding:12px 14px; border-radius:12px; background:var(--panel2); border:1px solid var(--line); font-weight:650; font-size:.9rem; }
+    .education { display:grid; grid-template-columns:110px 1fr; gap:20px; align-items:start; }
+    .year { color:var(--accent); font-weight:800; padding-top:3px; }
+    .education h3, .project h3 { margin:0 0 5px; font-size:1.1rem; }
+    .education p, .project p { margin:0; color:var(--muted); }
+    .tag-grid { display:flex; flex-wrap:wrap; gap:10px; }
+    .tag { border:1px solid var(--line); background:var(--panel); padding:9px 13px; border-radius:999px; color:#dce8fb; font-size:.9rem; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .project { min-height:190px; }
+    .project .number { color:var(--accent); font-weight:800; font-size:.8rem; letter-spacing:.12em; margin-bottom:18px; }
+    .hobbies { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .hobby { padding:22px; border-radius:16px; border:1px solid var(--line); background:var(--panel); }
+    .hobby strong { display:block; margin-bottom:5px; }
+    .hobby span { color:var(--muted); font-size:.9rem; }
+    .goal { background:linear-gradient(120deg,rgba(39,139,215,.13),rgba(119,112,232,.13)); border:1px solid var(--line); border-radius:22px; padding:30px; }
+    .goal p { color:var(--muted); margin-bottom:0; max-width:780px; }
+    footer { padding:30px 0 45px; color:var(--muted); font-size:.86rem; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .hero, .about-grid { grid-template-columns:1fr; }
+      .hero { padding:75px 0 60px; gap:32px; }
+      .cards { grid-template-columns:1fr; }
+      .hobbies { grid-template-columns:1fr 1fr; }
+      .navlinks { gap:12px; font-size:.82rem; }
+      .education { grid-template-columns:1fr; gap:4px; }
+    }
+    @media (max-width:460px) {
+      .wrap { width:min(100% - 28px,var(--max)); }
+      nav { align-items:flex-start; flex-direction:column; padding:15px 0; }
+      .hobbies, .strengths { grid-template-columns:1fr; }
+      .profile-card { padding:22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">GOWTHAM<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#interests">Interests</a><a href="#contact">Career</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Student · Technology enthusiast · Aspiring software professional</div>
+        <h1>Hi, I'm <span>Gowtham.</span></h1>
+        <p class="lead">I'm a B.Tech student interested in programming, emerging technology, and creative digital work. I'm focused on learning consistently, building practical skills, and preparing for a career in the technology industry.</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Explore my profile</a>
+          <a class="btn" href="#projects">View learning projects</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="avatar" aria-hidden="true">G</div>
+        <h2>Gowtham</h2>
+        <p>B.Tech · Computer Science and Machine Learning</p>
+        <div class="quickfacts">
+          <div class="fact"><span>College</span><strong>Gokaraju Lailavathi Engineering College</strong></div>
+          <div class="fact"><span>Year</span><strong>Second year</strong></div>
+          <div class="fact"><span>Based in</span><strong>Palakollu, Andhra Pradesh</strong></div>
+          <div class="fact"><span>Graduation</span><strong>Expected 2029</strong></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-kicker">A little about me</div>
+        <h2 class="section-title">Learning today. Building for tomorrow.</h2>
+        <div class="about-grid">
+          <div class="card">
+            <p>I'm currently pursuing a Bachelor of Technology degree in Computer Science and Machine Learning. I enjoy learning how technology works and exploring how programming can solve real problems. I approach new challenges with curiosity and a willingness to improve through practice. Alongside my technical learning, I enjoy creative work such as video editing and digital content creation.</p>
+          </div>
+          <div class="card">
+            <div class="strengths">
+              <div class="pill">Hardworking</div><div class="pill">Quick learner</div>
+              <div class="pill">Self-motivated</div><div class="pill">Adaptable</div>
+              <div class="pill">Multitasking</div><div class="pill">Curious mindset</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-kicker">Education</div>
+        <h2 class="section-title">My academic journey</h2>
+        <div class="card education">
+          <div class="year">2025–2029</div>
+          <div>
+            <h3>Bachelor of Technology (B.Tech)</h3>
+            <p><strong>Gokaraju Lailavathi Engineering College</strong></p>
+            <p>Computer Science and Machine Learning (CSM) · Second year · Section A</p>
+            <p style="margin-top:10px">Currently developing foundations in programming, computer science, and machine learning-related subjects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-kicker">Technical interests</div>
+        <h2 class="section-title">Tools and topics I'm learning</h2>
+        <p class="lead" style="margin-top:-12px;margin-bottom:24px">These represent my learning areas and interests, not a claim of professional-level expertise.</p>
+        <div class="tag-grid">
+          <span class="tag">C Programming</span><span class="tag">Java</span><span class="tag">Python</span>
+          <span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">HTML & CSS</span>
+          <span class="tag">Web Development</span><span class="tag">Artificial Intelligence</span>
+          <span class="tag">Machine Learning</span><span class="tag">Automation</span>
+          <span class="tag">Git & GitHub</span><span class="tag">Video Editing</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-kicker">Practice and creativity</div>
+        <h2 class="section-title">Projects & activities</h2>
+        <div class="cards">
+          <article class="card project">
+            <div class="number">01 · PROGRAMMING</div>
+            <h3>Data Structures practice</h3>
+            <p>Learning and implementing concepts such as linked lists, tree operations, and traversal techniques using C.</p>
+          </article>
+          <article class="card project">
+            <div class="number">02 · ALGORITHMS</div>
+            <h3>Sorting algorithms</h3>
+            <p>Practising problem-solving and algorithm fundamentals, including insertion sort, with step-by-step implementation.</p>
+          </article>
+          <article class="card project">
+            <div class="number">03 · CREATIVE MEDIA</div>
+            <h3>ASSFEdits</h3>
+            <p>Exploring video editing and short-form creative content, with an interest in storytelling, timing, and visual presentation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-kicker">Beyond academics</div>
+        <h2 class="section-title">Interests & hobbies</h2>
+        <div class="hobbies">
+          <div class="hobby"><strong>Badminton</strong><span>A sport I enjoy playing.</span></div>
+          <div class="hobby"><strong>Music</strong><span>Listening to music in my free time.</span></div>
+          <div class="hobby"><strong>Creative editing</strong><span>Making video edits and exploring digital creativity.</span></div>
+          <div class="hobby"><strong>Technology</strong><span>Keeping curious about software and new technology.</span></div>
+          <div class="hobby"><strong>Programming</strong><span>Practising code and strengthening problem-solving skills.</span></div>
+          <div class="hobby"><strong>Game development</strong><span>Interested in learning how interactive games are built.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-kicker">Looking ahead</div>
+        <h2 class="section-title">My career goal</h2>
+        <div class="goal">
+          <h3 style="margin:0 0 8px">Grow into a skilled technology professional</h3>
+          <p>My goal is to build a strong technical foundation, gain practical experience, and begin my career in a good organization. Over time, I aim to take on greater responsibilities and grow into a high-impact role in a leading technology company.</p>
+        </div>
+        <p style="color:var(--muted);margin-top:22px">Professional links can be added here when ready: GitHub · LinkedIn · Email</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Gowtham. Personal portfolio.</span>
+    <span>Built to learn, create, and grow.</span>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
